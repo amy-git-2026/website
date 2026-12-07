@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7ff">
+  <title>Division Garden — Division Practice</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      color: #25264a;
+      background: #f6f7ff;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      --purple: #6258d9;
+      --purple-dark: #4b42bd;
+      --mint: #e6f8ef;
+      --coral: #ff826d;
+      --muted: #737594;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 8% 8%, #e8eaff 0, transparent 30rem),
+        radial-gradient(ellipse at 95% 85%, #e7f8ee 0, transparent 26rem),
+        #f6f7ff;
+    }
+
+    button, input { font: inherit; }
+    button { touch-action: manipulation; }
+
+    .page {
+      width: min(calc(100vw - 30px), 680px);
+      margin: 0 auto;
+      padding: 22px 0 36px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #29294e;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -.03em;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border-radius: 14px;
+      background: #e5e3ff;
+      font-size: 1.35rem;
+    }
+
+    .session-chip {
+      border: 1px solid #e6e7f4;
+      border-radius: 999px;
+      padding: 8px 12px;
+      background: #fff;
+      color: var(--muted);
+      font-size: .82rem;
+      font-weight: 700;
+    }
+
+    main { min-height: 490px; }
+
+    .panel {
+      overflow: hidden;
+      border: 1px solid #e8e9f5;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, .94);
+      box-shadow: 0 18px 55px rgba(62, 63, 117, .09);
+    }
+
+    .welcome {
+      padding: clamp(26px, 7vw, 52px);
+      text-align: center;
+    }
+
+    .welcome-art {
+      display: grid;
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 20px;
+      place-items: center;
+      border-radius: 35px;
+      background: #eff8e9;
+      font-size: 3.6rem;
+      transform: rotate(-4deg);
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--purple);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, p { margin-top: 0; }
+
+    h1 {
+      margin-bottom: 10px;
+      font-size: clamp(1.8rem, 7vw, 2.65rem);
+      letter-spacing: -.055em;
+      line-height: 1.12;
+    }
+
+    .intro {
+      max-width: 390px;
+      margin: 0 auto 25px;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .button {
+      min-height: 52px;
+      border: 0;
+      border-radius: 16px;
+      padding: 13px 22px;
+      cursor: pointer;
+      font-weight: 800;
+      transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+    }
+
+    .button:hover { transform: translateY(-1px); }
+    .button:focus-visible, .key:focus-visible, input:focus-visible {
+      outline: 3px solid #aaa5ff;
+      outline-offset: 3px;
+    }
+
+    .button-primary {
+      min-width: 210px;
+      background: var(--purple);
+      box-shadow: 0 7px 0 #453db3;
+      color: #fff;
+    }
+
+    .button-primary:hover { background: var(--purple-dark); }
+    .button-primary:active { transform: translateY(3px); box-shadow: 0 4px 0 #453db3; }
+    .button-primary:disabled { cursor: not-allowed; opacity: .48; transform: none; }
+
+    .welcome-note {
+      margin: 22px 0 0;
+      color: #9293ad;
+      font-size: .82rem;
+    }
+
+    .practice { padding: clamp(20px, 5vw, 34px); }
+
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      color: var(--muted);
+      font-size: .87rem;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      height: 9px;
+      overflow: hidden;
+      margin-bottom: 28px;
+      border-radius: 99px;
+      background: #eeeeF8;
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #8279ee, #a18df4);
+      transition: width .3s ease;
+    }
+
+    .question-card {
+      border-radius: 23px;
+      padding: clamp(20px, 5vw, 32px) 16px;
+      background: #f5f4ff;
+      text-align: center;
+    }
+
+    .question-prompt {
+      margin-bottom: 12px;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .equation {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(10px, 4vw, 22px);
+      color: #302d69;
+      font-size: clamp(2.4rem, 13vw, 4.1rem);
+      font-weight: 900;
+      letter-spacing: -.06em;
+    }
+
+    .equation .operator {
+      color: #9c9cba;
+      font-size: .7em;
+      font-weight: 600;
+    }
+
+    .answer-input {
+      width: clamp(64px, 19vw, 92px);
+      height: clamp(64px, 19vw, 92px);
+      border: 3px solid #d5d2ff;
+      border-radius: 20px;
+      background: #fff;
+      color: var(--purple-dark);
+      text-align: center;
+      font-size: clamp(2rem, 10vw, 3rem);
+      font-weight: 900;
+    }
+
+    .hint-box {
+      margin: 16px auto 0;
+      color: #56528f;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .groups {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .group {
+      display: flex;
+      width: 62px;
+      min-width: 62px;
+      min-height: 42px;
+      flex-wrap: wrap;
+      align-content: center;
+      justify-content: center;
+      gap: 4px;
+      border: 1px dashed #bcb8ef;
+      border-radius: 13px;
+      padding: 6px;
+      background: #fff;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ff9a76;
+    }
+
+    .controls { margin-top: 20px; }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+
+    .key {
+      min-height: 48px;
+      border: 1px solid #e5e5f1;
+      border-radius: 13px;
+      background: #fff;
+      color: #3c3b64;
+      cursor: pointer;
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .key:hover { border-color: #bcb8ef; background: #f8f7ff; }
+    .key-clear { color: #777895; font-size: .84rem; }
+
+    .action-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .button-hint {
+      min-height: 48px;
+      border: 1px solid #e4e3f2;
+      background: #fff;
+      color: #5c5b7f;
+    }
+
+    .button-hint:hover { background: #f8f7ff; }
+    .action-row .button-primary { min-width: 142px; }
+
+    .feedback {
+      min-height: 28px;
+      margin: 14px 0 0;
+      color: #4e8b69;
+      font-size: .95rem;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .feedback.try-again { color: #c46551; }
+
+    .done {
+      padding: clamp(30px, 8vw, 58px) 24px;
+      text-align: center;
+    }
+
+    .done-art { margin-bottom: 12px; font-size: 4rem; }
+    .done h1 { margin-bottom: 12px; }
+    .done .intro { margin-bottom: 24px; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      clip-path: inset(50%);
+    }
+
+    footer {
+      padding: 20px 8px 0;
+      color: #8889a4;
+      font-size: .78rem;
+      text-align: center;
+    }
+
+    @media (max-width: 390px) {
+      .page { padding-top: 14px; }
+      header { margin-bottom: 18px; }
+      .keypad { gap: 6px; }
+      .key { min-height: 45px; }
+      .action-row { align-items: stretch; }
+      .action-row .button { min-width: 0; padding-right: 13px; padding-left: 13px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand"><span class="brand-mark" aria-hidden="true">🌱</span><span>Division Garden</span></div>
+      <div class="session-chip">Little steps, big skills</div>
+    </header>
+
+    <main id="app">
+      <section class="panel welcome" aria-labelledby="welcome-title">
+        <div class="welcome-art" aria-hidden="true">🪴</div>
+        <p class="eyebrow">A little practice every day</p>
+        <h1 id="welcome-title">Division can be fun!</h1>
+        <p class="intro">Share things into equal groups, solve division facts, and grow your maths skills one question at a time.</p>
+        <button class="button button-primary" id="start-button" type="button">Start practicing <span aria-hidden="true">→</span></button>
+        <p class="welcome-note">10 friendly questions · Take your time · Hints are always here</p>
+      </section>
+    </main>
+
+    <footer>Made for curious minds ✨</footer>
+  </div>
+
+  <script>
+    (function () {
+      const app = document.getElementById("app");
+      const startButton = document.getElementById("start-button");
+      const totalQuestions = 10;
+      let questionNumber = 0;
+      let score = 0;
+      let currentQuestion;
+      let answered = false;
+      let askedQuestions = new Set();
+      let hintShown = false;
+
+      function makeQuestion() {
+        let divisor;
+        let quotient;
+        let key;
+        do {
+          divisor = Math.floor(Math.random() * 9) + 2;
+          quotient = Math.floor(Math.random() * 10) + 1;
+          key = divisor + "x" + quotient;
+        } while (askedQuestions.has(key));
+        askedQuestions.add(key);
+        return { divisor: divisor, quotient: quotient, dividend: divisor * quotient };
+      }
+
+      function startSession() {
+        questionNumber = 0;
+        score = 0;
+        askedQuestions = new Set();
+        nextQuestion();
+      }
+
+      function nextQuestion() {
+        if (questionNumber >= totalQuestions) {
+          showCompletion();
+          return;
+        }
+        questionNumber += 1;
+        currentQuestion = makeQuestion();
+        answered = false;
+        hintShown = false;
+        renderQuestion();
+      }
+
+      function renderQuestion() {
+        app.innerHTML = `
+          <section class="panel practice" aria-labelledby="question-title">
+            <div class="progress-row">
+              <span>Question <span id="question-count">${questionNumber}</span> of ${totalQuestions}</span>
+              <span>⭐ <span id="score-count">${score}</span></span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-label="Practice progress" aria-valuemin="0" aria-valuemax="${totalQuestions}" aria-valuenow="${questionNumber - 1}">
+              <div class="progress-fill" style="width:${((questionNumber - 1) / totalQuestions) * 100}%"></div>
+            </div>
+            <div class="question-card">
+              <p class="question-prompt" id="question-title">How many are in each equal group?</p>
+              <div class="equation" aria-label="${currentQuestion.dividend} divided by ${currentQuestion.divisor} equals">
+                <span>${currentQuestion.dividend}</span>
+                <span class="operator" aria-hidden="true">÷</span>
+                <span>${currentQuestion.divisor}</span>
+                <span class="operator" aria-hidden="true">=</span>
+                <label class="sr-only" for="answer-input">Your answer</label>
+                <input class="answer-input" id="answer-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" aria-describedby="feedback">
+              </div>
+              <div class="hint-box" id="hint-box" hidden></div>
+            </div>
+            <div class="controls">
+              <div class="keypad" aria-label="Number keypad">
+                ${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (number) {
+                  return `<button class="key" type="button" data-digit="${number}" aria-label="Enter ${number}">${number}</button>`;
+                }).join("")}
+                <button class="key key-clear" type="button" data-clear="true" aria-label="Clear answer">Clear</button>
+                <button class="key" type="button" data-digit="0" aria-label="Enter 0">0</button>
+                <button class="key key-clear" type="button" data-backspace="true" aria-label="Delete last digit">⌫</button>
+              </div>
+              <div class="action-row">
+                <button class="button button-hint" id="hint-button" type="button">💡 Show a hint</button>
+                <button class="button button-primary" id="check-button" type="button" disabled>Check answer</button>
+              </div>
+              <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+            </div>
+          </section>`;
+
+        const input = document.getElementById("answer-input");
+        const checkButton = document.getElementById("check-button");
+        input.addEventListener("input", function () {
+          input.value = input.value.replace(/\D/g, "").slice(0, 2);
+          checkButton.disabled = input.value.length === 0;
+          document.getElementById("feedback").textContent = "";
+          document.getElementById("feedback").className = "feedback";
+        });
+        input.addEventListener("keydown", function (event) {
+          if (event.key === "Enter" && !checkButton.disabled) checkButton.click();
+        });
+
+        app.querySelectorAll("[data-digit]").forEach(function (button) {
+          button.addEventListener("click", function () {
+            if (answered) return;
+            input.value = (input.value + button.dataset.digit).slice(0, 2);
+            input.dispatchEvent(new Event("input", { bubbles: true }));
+            input.focus();
+          });
+        });
+        app.querySelector("[data-clear]").addEventListener("click", function () {
+          input.value = "";
+          input.dispatchEvent(new Event("input", { bubbles: true }));
+          input.focus();
+        });
+        app.querySelector("[data-backspace]").addEventListener("click", function () {
+          input.value = input.value.slice(0, -1);
+          input.dispatchEvent(new Event("input", { bubbles: true }));
+          input.focus();
+        });
+        document.getElementById("hint-button").addEventListener("click", showHint);
+        checkButton.addEventListener("click", checkAnswer);
+        input.focus({ preventScroll: true });
+      }
+
+      function showHint() {
+        const hintBox = document.getElementById("hint-box");
+        hintBox.hidden = false;
+        if (!hintShown) {
+          hintBox.innerHTML = `<span>Think of a multiplication fact: ${currentQuestion.divisor} × ? = ${currentQuestion.dividend}</span>`;
+          hintShown = true;
+          document.getElementById("hint-button").textContent = "💡 Show equal groups";
+          return;
+        }
+        const groups = Array.from({ length: currentQuestion.divisor }, function () {
+          return `<div class="group" aria-hidden="true">${Array.from({ length: currentQuestion.quotient }, function () {
+            return '<span class="dot"></span>';
+          }).join("")}</div>`;
+        }).join("");
+        hintBox.innerHTML = `<span>Think of a multiplication fact: ${currentQuestion.divisor} × ? = ${currentQuestion.dividend}</span><br><span>Share ${currentQuestion.dividend} into ${currentQuestion.divisor} equal groups:</span><div class="groups" role="img" aria-label="${currentQuestion.divisor} groups with the same number of dots">${groups}</div>`;
+        const hintButton = document.getElementById("hint-button");
+        hintButton.textContent = "💡 Hint shown";
+        hintButton.disabled = true;
+      }
+
+      function checkAnswer() {
+        if (answered) {
+          nextQuestion();
+          return;
+        }
+        const input = document.getElementById("answer-input");
+        const feedback = document.getElementById("feedback");
+        const answer = Number(input.value);
+        if (!input.value) return;
+        if (answer === currentQuestion.quotient) {
+          answered = true;
+          score += 1;
+          feedback.textContent = "That’s right! You’re growing your maths brain 🌟";
+          document.getElementById("score-count").textContent = score;
+          document.querySelector(".progress-fill").style.width = (questionNumber / totalQuestions) * 100 + "%";
+          document.querySelector(".progress-track").setAttribute("aria-valuenow", questionNumber);
+          const button = document.getElementById("check-button");
+          button.textContent = questionNumber === totalQuestions ? "See my score" : "Next question";
+          button.disabled = false;
+          input.disabled = true;
+          app.querySelectorAll(".key").forEach(function (key) { key.disabled = true; });
+        } else {
+          feedback.textContent = "Not quite. Try again, or use a hint! 🌱";
+          feedback.classList.add("try-again");
+          input.select();
+        }
+      }
+
+      function showCompletion() {
+        const message = score === totalQuestions
+          ? "Perfect growing! You got every question right."
+          : "Lovely effort! Every question is a chance to learn.";
+        app.innerHTML = `
+          <section class="panel done" aria-labelledby="done-title">
+            <div class="done-art" aria-hidden="true">${score === totalQuestions ? "🏆" : "🌻"}</div>
+            <p class="eyebrow">Practice complete</p>
+            <h1 id="done-title">You did it!</h1>
+            <p class="intro">${message}<br>You got <strong>${score} out of ${totalQuestions}</strong> on your first try.</p>
+            <button class="button button-primary" id="play-again" type="button">Practice again <span aria-hidden="true">↻</span></button>
+          </section>`;
+        document.getElementById("play-again").addEventListener("click", startSession);
+      }
+
+      startButton.addEventListener("click", startSession);
+    }());
+  </script>
+</body>
+</html>
